@@ -1,0 +1,81 @@
+# ════════════════════════════════════════════════════════════
+#  ROOT .gitignore — cross-cutting concerns only.
+#  Language-specific patterns live in:
+#    backend/.gitignore   (Python / FastAPI)
+#    frontend/.gitignore  (Node / Next.js)
+# ════════════════════════════════════════════════════════════
+
+# ─── Secrets (NEVER commit, at any depth) ──────────────────
+.env
+.env.*
+!.env.example
+!.env.local.example
+*.pem
+*.key
+*.crt
+*.p12
+secrets/
+credentials.json
+service-account*.json
+
+# ─── Local databases (any depth) ──────────────────────────
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-shm
+*.db-wal
+
+# ─── Logs & temp files (any depth) ────────────────────────
+*.log
+logs/
+tmp/
+temp/
+
+# ─── Claude Code / AI tooling state ───────────────────────
+.claude/
+.aider*
+.cursor/
+.continue/
+
+# ─── Editors & IDEs ───────────────────────────────────────
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+.idea/
+*.iml
+*.swp
+*.swo
+*~
+.project
+.classpath
+.factorypath
+.history/
+
+# ─── OS junk ──────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+.AppleDouble
+.LSOverride
+Icon?
+ehthumbs.db
+ehthumbs_vista.db
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# ─── Archive / backup files ───────────────────────────────
+*.bak
+*.backup
+*.orig
+*.rej
+
+# ─── Local venvs at root (shouldn't exist but just in case) ─
+.venv/
+venv/
